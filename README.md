@@ -17,10 +17,12 @@ The main codebase is private (it holds my personal setup). This repository is a 
 - **Model ranking from real data.** Hourly probes and live traffic give each model a success rate, latency (p50/p90), time to first token and tokens per second. A nightly "chain test" runs real tasks on the top models. Auto mode orders models by these numbers, not by benchmarks.
 - **Free-API scout.** Daily check of provider catalogs for new free models and promos; new candidates show up as cards for review.
 - **Cost and token dashboard.** Every request is plotted: prompt, cache hits, reasoning tokens, answer, and cost. Helped me study prompt caching and keep spending near zero.
-- **Long-term memory.** A fact store (SQLite) with separate read and write steps, conflict handling (a new fact supersedes the old one, nothing is silently deleted) and a memory test harness that checks remember / recall / update / forget on several models.
+- **Long-term memory.** A fact store (SQLite) with conflict handling (a new fact supersedes the old one, nothing is silently deleted) and a memory test harness that checks remember / recall / update / forget on several models.
 - **Subagents.** Long tasks can be handed to a background subagent with its own context budget, then summarized back.
-- **Telegram bots.** A secretary bot (email triage for Gmail and Yandex Mail, calendar, notes, reminders, voice in and out), a dictation bot (speech-to-text), and a remote-command group for running checks on the machine.
-- **Self-update.** Pulls the new version, restarts as a `systemd --user` service and rolls back if the start fails.
+- **Telegram bots.** A secretary bot (email triage for Gmail and Yandex Mail as cards with sender rules and safety guards: security codes and replies from employers are always shown, never auto-filed; calendar, notes, task reminders, voice in and out), a dictation bot (speech-to-text), and a remote-command group for running checks on the machine.
+- **Live voice.** Real-time voice conversation through Gemini Live; several questions in one turn are answered in order.
+- **Browser.** The agent drives its own Chrome profile for web tasks; when a site needs a login, it hands the window to the user and continues after.
+- **Self-update.** Pulls the new version, restarts as a `systemd --user` service and rolls back if the start fails. Unfinished tasks continue after a reboot.
 
 ## Screenshots
 
@@ -57,8 +59,8 @@ flowchart LR
 
 Numbers from the private repo, December 2026:
 
-- about **63,000 lines** of source and **46,000 lines** of tests (360 unit test files)
-- about **1,400 commits** and **490 changelog entries** since mid-November 2026
+- about **73,000 lines** of source and **51,000 lines** of tests (about 500 test files)
+- about **1,650 commits** and **670 changelog entries** since mid-November 2026
 - 10+ model providers wired in through one OpenAI-compatible interface
 
 I design, test and run it myself, and I use AI coding agents heavily to write and review code. The parts I care most about are the rules: how to pick a model, when to switch, what counts as an error, and how to prove a change works with tests on real models.
