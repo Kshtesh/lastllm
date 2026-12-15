@@ -19,9 +19,8 @@ The main codebase is private (it holds my personal setup). This repository is a 
 - **Cost and token dashboard.** Every request is plotted: prompt, cache hits, reasoning tokens, answer, and cost. Helped me study prompt caching and keep spending near zero.
 - **Long-term memory.** A fact store (SQLite) with conflict handling (a new fact supersedes the old one, nothing is silently deleted) and a memory test harness that checks remember / recall / update / forget on several models.
 - **Subagents.** Long tasks can be handed to a background subagent with its own context budget, then summarized back.
-- **Telegram bots.** A secretary bot (email triage for Gmail and Yandex Mail as cards with sender rules and safety guards: security codes and replies from employers are always shown, never auto-filed; calendar, notes, task reminders, voice in and out), a dictation bot (speech-to-text), and a remote-command group for running checks on the machine.
+- **Telegram bots.** A secretary bot (email triage, calendar, notes, reminders, voice in and out), a dictation bot (speech-to-text), and a remote-command group for running checks on the machine.
 - **Live voice.** Real-time voice conversation through Gemini Live; several questions in one turn are answered in order.
-- **Browser.** The agent drives its own Chrome profile for web tasks; when a site needs a login, it hands the window to the user and continues after.
 - **Self-update.** Pulls the new version, restarts as a `systemd --user` service and rolls back if the start fails. Unfinished tasks continue after a reboot.
 
 ## Screenshots
