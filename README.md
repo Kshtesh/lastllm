@@ -58,8 +58,8 @@ flowchart LR
 
 Numbers from the private repo, December 2026:
 
-- about **73,000 lines** of source and **51,000 lines** of tests (about 500 test files)
-- about **1,650 commits** and **670 changelog entries** since mid-November 2026
+- about **76,000 lines** of source and **53,000 lines** of tests (about 560 test files, 2,800+ automated tests)
+- about **1,780 commits**, **800+ pull requests** and **770 changelog entries** since mid-November 2026
 - 10+ model providers wired in through one OpenAI-compatible interface
 
 I design, test and run it myself, and I use AI coding agents heavily to write and review code. The parts I care most about are the rules: how to pick a model, when to switch, what counts as an error, and how to prove a change works with tests on real models.
