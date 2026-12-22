@@ -13,7 +13,7 @@ The main codebase is private (it holds my personal setup). This repository is a 
 ## What it does
 
 - **Agent loop with tools.** Read/edit files, run terminal commands, web search and page fetch, todo plans, asking the user. Every tool call goes through a permission prompt (once / for this session / always for this project / deny).
-- **Multi-provider model router.** Manual mode (one model) or Auto mode (a ranked fallback chain). Switches on 429, 5xx, timeouts and network errors; never retries a bad request (400/422) on another model. Per-provider rate limits (per minute / per day) are checked before each call.
+- **Multi-provider model router.** Manual mode (one model) or Auto mode (a ranked fallback chain). Switches on 429, 5xx, timeouts and network errors; a model that disappears from a provider (404/410) is skipped with a pause and shown in the chat. Never retries a bad request (400/422) on another model. Per-provider rate limits (per minute / per day) are checked before each call.
 - **Model ranking from real data.** Hourly probes and live traffic give each model a success rate, latency (p50/p90), time to first token and tokens per second. A nightly "chain test" runs real tasks on the top models. Auto mode orders models by these numbers, not by benchmarks.
 - **Free-API scout.** Daily check of provider catalogs for new free models and promos; new candidates show up as cards for review.
 - **Cost and token dashboard.** Every request is plotted: prompt, cache hits, reasoning tokens, answer, and cost. Helped me study prompt caching and keep spending near zero.
@@ -21,7 +21,8 @@ The main codebase is private (it holds my personal setup). This repository is a 
 - **Subagents.** Long tasks can be handed to a background subagent with its own context budget, then summarized back.
 - **Telegram bots.** A secretary bot (email triage, calendar, notes, reminders, voice in and out), a dictation bot (speech-to-text), and a remote-command group for running checks on the machine.
 - **Live voice.** Real-time voice conversation through Gemini Live; several questions in one turn are answered in order.
-- **Self-update.** Pulls the new version, restarts as a `systemd --user` service and rolls back if the start fails. Unfinished tasks continue after a reboot.
+- **Self-update.** Pulls the new version, restarts as a `systemd --user` service and rolls back to the last verified release if the start fails. Unfinished tasks continue after a reboot.
+- **Health alerts.** If a mail or messenger connection stays silent too long, or a background service or backup fails, the agent posts an alert with a plain status line (for example "⛔ Backup: failed") and a short explanation.
 
 ## Screenshots
 
@@ -56,10 +57,10 @@ flowchart LR
 
 ## Scale
 
-Numbers from the private repo, December 2026:
+Numbers from the private repo, as of December 22, 2026:
 
-- about **76,000 lines** of source and **53,000 lines** of tests (about 560 test files, 2,800+ automated tests)
-- about **1,780 commits**, **800+ pull requests** and **770 changelog entries** since mid-November 2026
+- about **81,000 lines** of source and **60,000 lines** of tests (about 700 test files, 3,200+ automated tests)
+- about **2,100 commits**, **800+ pull requests** and **950 changelog entries** since mid-November 2026
 - 10+ model providers wired in through one OpenAI-compatible interface
 
 I design, test and run it myself, and I use AI coding agents heavily to write and review code. The parts I care most about are the rules: how to pick a model, when to switch, what counts as an error, and how to prove a change works with tests on real models.
